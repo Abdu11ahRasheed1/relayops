@@ -6,6 +6,7 @@ import sys
 from datetime import datetime
 from typing import Dict, Any, Optional
 from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import HTMLResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
@@ -28,6 +29,14 @@ if os.path.exists(ENV_PATH):
                 os.environ.setdefault(k.strip(), v.strip().strip('"').strip("'"))
 
 app = FastAPI(title="RelayOps Human Review Gateway", version="1.0.0")
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 
 class ReviewPayload(BaseModel):
@@ -221,9 +230,10 @@ def get_export():
 
 if __name__ == "__main__":
     import uvicorn
+    port = int(os.getenv("PORT", 8000))
     print("\n" + "=" * 60)
-    print(" [HUMAN REVIEW GATEWAY] Starting local review server...")
-    print(" Solid Dark Theme UI: http://localhost:8000")
+    print(" [HUMAN REVIEW GATEWAY] Starting review server...")
+    print(f" Solid Dark Theme UI: http://localhost:{port}")
     print(" Press Ctrl+C to terminate.")
     print("=" * 60 + "\n")
-    uvicorn.run("src.server:app", host="127.0.0.1", port=8000, reload=False)
+    uvicorn.run("src.server:app", host="0.0.0.0", port=port, reload=False)
