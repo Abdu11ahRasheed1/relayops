@@ -57,6 +57,51 @@ class AddCompanyPayload(BaseModel):
     category: Optional[str] = "target"
 
 
+class ConnectAccountsPayload(BaseModel):
+    gmail_user: Optional[str] = None
+    gmail_app_password: Optional[str] = None
+    linkedin_profile_url: Optional[str] = None
+
+
+class SendGmailPayload(BaseModel):
+    recipient_email: str
+    subject: Optional[str] = None
+    body: Optional[str] = None
+
+
+def _update_env_vars(updates: Dict[str, str]):
+    """Persists key/value pairs to .env and updates os.environ."""
+    cleaned = {k: v.strip() for k, v in updates.items() if v is not None and v.strip() != ""}
+    if not cleaned:
+        return
+    for k, v in cleaned.items():
+        os.environ[k] = v
+
+    existing_lines = []
+    seen = set()
+    if os.path.exists(ENV_PATH):
+        with open(ENV_PATH, "r", encoding="utf-8") as f:
+            for line in f:
+                stripped = line.strip()
+                matched_key = None
+                for k in cleaned:
+                    if stripped.startswith(f"{k}="):
+                        matched_key = k
+                        break
+                if matched_key:
+                    existing_lines.append(f"{matched_key}={cleaned[matched_key]}\n")
+                    seen.add(matched_key)
+                else:
+                    existing_lines.append(line)
+
+    for k, v in cleaned.items():
+        if k not in seen:
+            existing_lines.append(f"{k}={v}\n")
+
+    with open(ENV_PATH, "w", encoding="utf-8") as f:
+        f.writelines(existing_lines)
+
+
 def _load_drafts():
     if not os.path.exists(DRAFTS_PATH):
         return []
@@ -186,25 +231,7 @@ def save_api_key(payload: ApiKeyPayload):
     if not raw_key:
         raise HTTPException(status_code=400, detail="API key cannot be empty.")
 
-    # Update in-memory environment
-    os.environ["GEMINI_API_KEY"] = raw_key
-
-    # Persist to .env file
-    env_lines = []
-    found = False
-    if os.path.exists(ENV_PATH):
-        with open(ENV_PATH, "r", encoding="utf-8") as f:
-            for line in f:
-                if line.strip().startswith("GEMINI_API_KEY="):
-                    env_lines.append(f"GEMINI_API_KEY={raw_key}\n")
-                    found = True
-                else:
-                    env_lines.append(line)
-    if not found:
-        env_lines.append(f"GEMINI_API_KEY={raw_key}\n")
-
-    with open(ENV_PATH, "w", encoding="utf-8") as f:
-        f.writelines(env_lines)
+    _update_env_vars({"GEMINI_API_KEY": raw_key})
 
     masked = raw_key[:6] + "..." + raw_key[-4:] if len(raw_key) > 10 else "***"
     return {
@@ -212,6 +239,109 @@ def save_api_key(payload: ApiKeyPayload):
         "message": "Gemini API key saved successfully.",
         "masked_key": masked
     }
+
+
+@app.get("/api/config/integrations")
+def get_integrations_status():
+    """Returns connection status for Gmail SMTP and LinkedIn profile."""
+    gmail_user = os.getenv("GMAIL_USER", "").strip()
+    gmail_pass = os.getenv("GMAIL_APP_PASSWORD", "").strip()
+    linkedin_url = os.getenv("LINKEDIN_PROFILE_URL", "").strip()
+    return {
+        "gmail_connected": bool(gmail_user and gmail_pass),
+        "gmail_user": gmail_user,
+        "linkedin_connected": bool(linkedin_url),
+        "linkedin_profile_url": linkedin_url,
+    }
+
+
+@app.post("/api/config/integrations")
+def save_integrations(payload: ConnectAccountsPayload):
+    """Saves Gmail SMTP credentials and LinkedIn profile URL to .env."""
+    updates = {}
+    if payload.gmail_user is not None and payload.gmail_user.strip():
+        updates["GMAIL_USER"] = payload.gmail_user.strip()
+    if payload.gmail_app_password is not None and payload.gmail_app_password.strip():
+        # Strip spaces often copied from Google's 16-char app password UI
+        updates["GMAIL_APP_PASSWORD"] = payload.gmail_app_password.replace(" ", "").strip()
+    if payload.linkedin_profile_url is not None and payload.linkedin_profile_url.strip():
+        updates["LINKEDIN_PROFILE_URL"] = payload.linkedin_profile_url.strip()
+
+    if not updates:
+        raise HTTPException(status_code=400, detail="Provide at least one field to save.")
+
+    _update_env_vars(updates)
+    return {"status": "success", **get_integrations_status()}
+
+
+@app.post("/api/send/gmail/{item_id}")
+def send_via_gmail(item_id: str, payload: SendGmailPayload):
+    """Sends an approved/edited email draft directly via Gmail SMTP."""
+    import smtplib
+    from email.message import EmailMessage
+
+    recipient = payload.recipient_email.strip()
+    if not recipient or "@" not in recipient:
+        raise HTTPException(status_code=400, detail="Valid recipient email address is required.")
+
+    gmail_user = os.getenv("GMAIL_USER", "").strip()
+    gmail_pass = os.getenv("GMAIL_APP_PASSWORD", "").strip()
+    if not gmail_user or not gmail_pass:
+        raise HTTPException(status_code=400, detail="Gmail is not connected. Add your Gmail & App Password in the Accounts panel.")
+
+    drafts = _load_drafts()
+    target_item = next((d for d in drafts if d["id"] == item_id), None)
+    if not target_item:
+        raise HTTPException(status_code=404, detail=f"Draft '{item_id}' not found.")
+
+    if target_item.get("status") not in ("approved", "edited"):
+        raise HTTPException(status_code=403, detail="Human review required: approve or edit & approve this draft before sending.")
+
+    d = target_item["draft"]
+    subject = (payload.subject or target_item.get("edited_subject") or d["email_draft"]["subject"]).strip()
+    body = (payload.body or target_item.get("edited_body") or d["email_draft"]["body"]).strip()
+
+    msg = EmailMessage()
+    msg["From"] = gmail_user
+    msg["To"] = recipient
+    msg["Subject"] = subject
+    msg.set_content(body)
+
+    try:
+        with smtplib.SMTP_SSL("smtp.gmail.com", 465, timeout=15) as smtp:
+            smtp.login(gmail_user, gmail_pass)
+            smtp.send_message(msg)
+    except smtplib.SMTPAuthenticationError:
+        raise HTTPException(status_code=401, detail="Gmail authentication failed. Use a Google App Password (not your regular password).")
+    except Exception as exc:
+        raise HTTPException(status_code=500, detail=f"Failed to send email: {str(exc)}")
+
+    sent_at = datetime.now().isoformat()
+    target_item["gmail_sent_at"] = sent_at
+    target_item["gmail_recipient"] = recipient
+    _save_drafts(drafts)
+    _sync_reviewed_export()
+
+    return {"status": "success", "sent_at": sent_at, "recipient": recipient}
+
+
+@app.post("/api/send/linkedin/{item_id}")
+def mark_linkedin_dispatched(item_id: str):
+    """Records that an approved/edited LinkedIn note was dispatched via LinkedIn."""
+    drafts = _load_drafts()
+    target_item = next((d for d in drafts if d["id"] == item_id), None)
+    if not target_item:
+        raise HTTPException(status_code=404, detail=f"Draft '{item_id}' not found.")
+
+    if target_item.get("status") not in ("approved", "edited"):
+        raise HTTPException(status_code=403, detail="Human review required: approve or edit & approve this draft before sending.")
+
+    sent_at = datetime.now().isoformat()
+    target_item["linkedin_sent_at"] = sent_at
+    _save_drafts(drafts)
+    _sync_reviewed_export()
+
+    return {"status": "success", "sent_at": sent_at}
 
 
 @app.post("/api/companies")
