@@ -1,9 +1,9 @@
 {
-  "name": "relayops",
+  "name": "relayops-studio",
   "version": "1.0.0",
   "private": true,
-  "description": "RelayOps Studio AI Outreach Workflow & Human Review Gateway",
-  "scripts": {
-    "build": "echo 'Static + Netlify Functions ready'"
+  "type": "module",
+  "dependencies": {
+    "@netlify/blobs": "^8.1.0"
   }
 }

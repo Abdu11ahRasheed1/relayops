@@ -1,3 +1,7 @@
+# Node / Netlify
+node_modules/
+.netlify/
+
 # Secrets & Environment
 .env
 .env.*
