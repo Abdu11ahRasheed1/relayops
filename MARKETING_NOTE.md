@@ -1,0 +1,7 @@
+# Marketing Strategy Note
+
+1. **Why This Ideal Client:** We target 20–500 employee B2B software and tech-enabled platforms because they process high transaction volumes with lean operations teams, creating urgent, high-value workflow bottlenecks without the bureaucratic multi-quarter procurement roadblocks of Fortune 500 enterprises.
+2. **Why These Scoring Criteria:** Our 100-point rubric weights B2B alignment (30) and automation potential (30) highest to guarantee measurable service ROI, balanced against accessibility (20) and fresh public triggers (20) to prioritize reachable decision-makers who have immediate buying momentum.
+3. **What Makes a Good Cold First Message:** A high-converting cold first message completely abandons generic praise and buzzwords ("game-changer", "supercharge"), leading instead with a concrete, verified public observation (e.g., team routing launch or funding expansion).
+4. **Addressing the Friction:** It immediately ties that public observation to a specific operational byproduct of scaling—such as manual onboarding handoffs or CRM data drift—showing the prospect we understand their backstage reality before pitching any solution.
+5. **The Low-Friction Close:** It finishes with a casual, peer-to-peer invitation to exchange ideas or compare notes rather than a high-pressure request for a 30-minute demo, preserving reciprocity and building conversational trust.

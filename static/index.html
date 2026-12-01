@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RelayOps Studio &mdash; Human Review Gateway</title>
+  <style>
+    :root {
+      --bg-base: #0c0e12;
+      --bg-surface: #15181f;
+      --bg-elevated: #1c202a;
+      --bg-input: #101217;
+      --border: #262b37;
+      --border-light: #343b4c;
+      
+      --text-high: #f1f5f9;
+      --text-mid: #94a3b8;
+      --text-low: #64748b;
+      
+      --accent-blue: #2563eb;
+      --accent-blue-hover: #1d4ed8;
+      --accent-green: #15803d;
+      --accent-green-hover: #166534;
+      --accent-red: #991b1b;
+      --accent-red-hover: #7f1d1d;
+      --accent-slate: #334155;
+      --accent-slate-hover: #475569;
+      
+      --highlight-pain-bg: #261618;
+      --highlight-pain-border: #4d2327;
+      --highlight-pain-text: #fca5a5;
+      
+      --highlight-trigger-bg: #152238;
+      --highlight-trigger-border: #23395d;
+      --highlight-trigger-text: #93c5fd;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-base);
+      color: var(--text-high);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      padding: 24px 32px 80px;
+    }
+
+    /* TOP HEADER */
+    header {
+      max-width: 1240px;
+      margin: 0 auto 20px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .brand-title {
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+    }
+
+    .brand-subtitle {
+      font-size: 12px;
+      color: var(--text-low);
+      font-weight: 500;
+      margin-top: 1px;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .stats-tray {
+      display: flex;
+      gap: 8px;
+      background: var(--bg-surface);
+      padding: 5px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      font-size: 12px;
+    }
+
+    .stat-badge {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: var(--text-mid);
+    }
+    .stat-badge strong {
+      color: var(--text-high);
+      font-weight: 700;
+    }
+
+    /* CONFIGURATION PANEL */
+    .config-strip {
+      max-width: 1240px;
+      margin: 0 auto 28px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 18px;
+    }
+
+    .config-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .section-eyebrow {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 700;
+      color: var(--text-low);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pill {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .pill-green {
+      background: #14281c;
+      color: #86efac;
+      border: 1px solid #1f472e;
+    }
+
+    .pill-amber {
+      background: #2b1d12;
+      color: #fdba74;
+      border: 1px solid #54331a;
+    }
+
+    .pill-slate {
+      background: #1c222d;
+      color: #94a3b8;
+      border: 1px solid var(--border);
+    }
+
+    .pill-blue {
+      background: #13243f;
+      color: #93c5fd;
+      border: 1px solid #1e3a8a;
+    }
+
+    .config-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .config-row input {
+      flex: 1;
+      min-width: 280px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--text-high);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13px;
+      padding: 8px 12px;
+    }
+    .config-row input:focus {
+      outline: none;
+      border-color: var(--border-light);
+    }
+
+    /* BUTTONS */
+    .btn {
+      border: none;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-primary {
+      background-color: var(--accent-blue);
+      color: #ffffff;
+    }
+    .btn-primary:hover {
+      background-color: var(--accent-blue-hover);
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-elevated);
+      color: var(--text-mid);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover {
+      background-color: var(--border);
+      color: var(--text-high);
+    }
+
+    .btn-approve {
+      background-color: var(--accent-green);
+      color: #ffffff;
+    }
+    .btn-approve:hover {
+      background-color: var(--accent-green-hover);
+    }
+
+    .btn-edit {
+      background-color: var(--accent-slate);
+      color: #ffffff;
+    }
+    .btn-edit:hover {
+      background-color: var(--accent-slate-hover);
+    }
+
+    .btn-reject {
+      background-color: var(--accent-red);
+      color: #ffffff;
+    }
+    .btn-reject:hover {
+      background-color: var(--accent-red-hover);
+    }
+
+    /* PIPELINE GRID */
+    main {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .company-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    /* COMPANY HERO HEADER */
+    .card-hero {
+      background: var(--bg-elevated);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .company-identity {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .company-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 8px;
+      background: #11141a;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .company-logo img {
+      width: 30px;
+      height: 30px;
+      object-fit: contain;
+    }
+
+    .company-headings h2 {
+      font-size: 18px;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.2;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .company-link {
+      font-size: 12px;
+      color: var(--text-low);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 2px;
+    }
+    .company-link:hover {
+      color: var(--text-mid);
+      text-decoration: underline;
+    }
+
+    /* FIT SCORE METRIC WIDGET */
+    .score-widget {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      padding: 8px 16px;
+      border-radius: 8px;
+    }
+
+    .score-number {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: #93c5fd;
+      line-height: 1;
+    }
+    .score-number small {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-low);
+    }
+
+    .score-bar-container {
+      width: 80px;
+      height: 6px;
+      background: #252b37;
+      border-radius: 3px;
+      overflow: hidden;
+    }
+    .score-bar-fill {
+      height: 100%;
+      background: #3b82f6;
+      border-radius: 3px;
+    }
+
+    /* CARD GRID 2 COLUMNS */
+    .card-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 20px;
+      padding: 20px;
+    }
+
+    @media (max-width: 950px) {
+      .card-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* HIGHLIGHT CARDS */
+    .highlight-card {
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .highlight-card.pain {
+      background: var(--highlight-pain-bg);
+      border-color: var(--highlight-pain-border);
+    }
+
+    .highlight-card.trigger {
+      background: var(--highlight-trigger-bg);
+      border-color: var(--highlight-trigger-border);
+    }
+
+    .highlight-card.neutral {
+      background: var(--bg-base);
+    }
+
+    .highlight-card-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
+    .highlight-card.pain .highlight-card-title {
+      color: var(--highlight-pain-text);
+    }
+
+    .highlight-card.trigger .highlight-card-title {
+      color: var(--highlight-trigger-text);
+    }
+
+    .highlight-card.neutral .highlight-card-title {
+      color: var(--text-mid);
+    }
+
+    .highlight-card-body {
+      font-size: 13px;
+      color: var(--text-high);
+      line-height: 1.45;
+    }
+
+    /* EVIDENCE CHIPS */
+    .news-tray {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .news-chip {
+      background: var(--bg-base);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      transition: border-color 0.15s ease;
+    }
+    .news-chip:hover {
+      border-color: var(--border-light);
+    }
+
+    .news-badge {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      background: #1e2532;
+      color: #93c5fd;
+      padding: 2px 6px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    .news-title {
+      font-size: 12px;
+      color: var(--text-high);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* RIGHT COLUMN EDITABLE FORM */
+    .form-pane {
+      background: #11141a;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .field-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-mid);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .char-badge {
+      font-size: 11px;
+      font-family: monospace;
+      color: var(--text-low);
+    }
+    .char-badge.warning {
+      color: #f87171;
+      font-weight: bold;
+    }
+
+    input[type="text"], textarea {
+      width: 100%;
+      background-color: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--text-high);
+      font-family: inherit;
+      font-size: 13px;
+      padding: 8px 12px;
+      line-height: 1.45;
+    }
+    input[type="text"]:focus, textarea:focus {
+      outline: none;
+      border-color: var(--border-light);
+    }
+
+    /* CARD FOOTER ACTIONS */
+    .card-footer {
+      background: var(--bg-elevated);
+      border-top: 1px solid var(--border);
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .safety-shield {
+      font-size: 11px;
+      color: var(--text-low);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .action-cluster {
+      display: flex;
+      gap: 8px;
+    }
+
+    /* STATUS BADGES */
+    .badge-approved {
+      background: #14281c;
+      color: #86efac;
+      border: 1px solid #1f472e;
+    }
+    .badge-edited {
+      background: #13243f;
+      color: #93c5fd;
+      border: 1px solid #1e3a8a;
+    }
+    .badge-rejected {
+      background: #2b1315;
+      color: #fca5a5;
+      border: 1px solid #521c21;
+    }
+    .badge-pending {
+      background: #1f2530;
+      color: #cbd5e1;
+      border: 1px solid var(--border);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #1b2029;
+      color: #f8fafc;
+      border: 1px solid var(--border-light);
+      padding: 10px 18px;
+      border-radius: 6px;
+      font-size: 13px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.5);
+      display: none;
+      z-index: 1000;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="brand-group">
+      <div class="brand-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+          <polyline points="2 17 12 22 22 17"></polyline>
+          <polyline points="2 12 12 17 22 12"></polyline>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-title">RelayOps Studio &bull; Human Review Gateway</div>
+        <div class="brand-subtitle">Visual Intelligence &bull; Verified Buying Triggers &bull; Zero Automated Outbound</div>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <div class="stats-tray">
+        <div class="stat-badge">Pending: <strong id="stat-pending">0</strong></div>
+        <div class="stat-badge">Approved: <strong id="stat-approved">0</strong></div>
+        <div class="stat-badge">Edited: <strong id="stat-edited">0</strong></div>
+        <div class="stat-badge">Rejected: <strong id="stat-rejected">0</strong></div>
+      </div>
+      <button class="btn btn-secondary" onclick="viewExportedJson()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+        Export JSON
+      </button>
+    </div>
+  </header>
+
+  <!-- CONFIGURATION BAR -->
+  <div class="config-strip">
+    <div class="config-header">
+      <div class="section-eyebrow">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+        AI Generation Engine
+      </div>
+      <div id="key-status-pill" class="pill pill-slate">Checking status...</div>
+    </div>
+
+    <div class="config-row">
+      <input type="password" id="gemini-key-input" placeholder="Enter Google Gemini API Key (e.g. AIzaSy...)" autocomplete="off">
+      <button class="btn btn-secondary" onclick="toggleKeyVisibility()" id="btn-toggle-eye">Show</button>
+      <button class="btn btn-primary" onclick="saveGeminiKey()">Save Key</button>
+      <button class="btn btn-secondary" id="btn-run-pipeline" onclick="runPipelineFromUi()">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>
+        Re-run Research
+      </button>
+    </div>
+  </div>
+
+  <!-- TARGET COMPANIES PIPELINE -->
+  <main id="cards-container">
+    <div style="text-align: center; padding: 48px; color: var(--text-low);">
+      Loading company records...
+    </div>
+  </main>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    let draftsData = [];
+
+    function extractDomain(url) {
+      try {
+        const u = new URL(url.startsWith('http') ? url : 'https://' + url);
+        return u.hostname.replace('www.', '');
+      } catch (e) {
+        return 'example.com';
+      }
+    }
+
+    async function loadDrafts() {
+      try {
+        const res = await fetch('/api/drafts');
+        if (!res.ok) throw new Error('Failed to load drafts');
+        draftsData = await res.json();
+        renderCards();
+        updateStats();
+      } catch (err) {
+        document.getElementById('cards-container').innerHTML = 
+          `<div style="color: #f87171; padding: 20px; background: #1c1517; border-radius: 8px; border: 1px solid #451a1a;">
+            Failed to connect to backend server: ${err.message}.
+          </div>`;
+      }
+    }
+
+    function updateStats() {
+      let pending = 0, approved = 0, edited = 0, rejected = 0;
+      draftsData.forEach(item => {
+        if (item.status === 'approved') approved++;
+        else if (item.status === 'edited') edited++;
+        else if (item.status === 'rejected') rejected++;
+        else pending++;
+      });
+      document.getElementById('stat-pending').innerText = pending;
+      document.getElementById('stat-approved').innerText = approved;
+      document.getElementById('stat-edited').innerText = edited;
+      document.getElementById('stat-rejected').innerText = rejected;
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.innerText = message;
+      toast.style.display = 'block';
+      setTimeout(() => { toast.style.display = 'none'; }, 2600);
+    }
+
+    function renderCards() {
+      const container = document.getElementById('cards-container');
+      if (!draftsData.length) {
+        container.innerHTML = '<div style="text-align: center; padding: 40px; color: var(--text-low);">No targets found in drafts.json. Run pipeline to ingest targets.</div>';
+        return;
+      }
+
+      container.innerHTML = draftsData.map((item, index) => {
+        const d = item.draft;
+        const b = d.research_brief;
+        const status = item.status || 'pending_review';
+        const score = d.fit_score.score;
+        const domain = extractDomain(item.website);
+
+        const liText = item.edited_linkedin_note || d.linkedin_note;
+        const subjectText = item.edited_subject || d.email_draft.subject;
+        const bodyText = item.edited_body || d.email_draft.body;
+
+        // Status badge styling
+        let badgeClass = 'badge-pending';
+        let badgeLabel = 'Pending Review';
+        if (status === 'approved') { badgeClass = 'badge-approved'; badgeLabel = 'Approved'; }
+        else if (status === 'edited') { badgeClass = 'badge-edited'; badgeLabel = 'Edited & Approved'; }
+        else if (status === 'rejected') { badgeClass = 'badge-rejected'; badgeLabel = 'Rejected'; }
+
+        // Category Tag
+        let categoryPill = '<span class="pill pill-slate">Target</span>';
+        if (item.category === 'large') categoryPill = '<span class="pill pill-blue">Large Enterprise</span>';
+        else if (item.category === 'small') categoryPill = '<span class="pill pill-green">B2B SaaS</span>';
+        else if (item.category === 'generic_name') categoryPill = '<span class="pill pill-amber">Generic Name &bull; Disambiguated</span>';
+
+        // News signals HTML
+        const newsItems = (item.evidence && item.evidence.news_items) ? item.evidence.news_items : [];
+        const newsHtml = newsItems.length ? newsItems.slice(0, 3).map(n => `
+          <a class="news-chip" href="${n.link}" target="_blank" rel="noopener">
+            <span class="news-badge">${n.source || 'Signal'}</span>
+            <span class="news-title">${n.title}</span>
+          </a>
+        `).join('') : '<div style="font-size: 12px; color: var(--text-low);">No fresh news signals detected.</div>';
+
+        return `
+          <article class="company-card" id="card-${item.id}">
+            
+            <!-- HERO HEADER -->
+            <div class="card-hero">
+              <div class="company-identity">
+                <div class="company-logo">
+                  <img 
+                    src="https://www.google.com/s2/favicons?domain=${domain}&sz=64" 
+                    alt="${item.company_name} Logo" 
+                    onerror="this.style.display='none'; this.parentNode.innerHTML='<span style=\\'font-weight:700;color:#94a3b8;\\'>${item.company_name[0]}</span>';"
+                  />
+                </div>
+                <div class="company-headings">
+                  <h2>
+                    ${item.company_name}
+                    ${categoryPill}
+                    <span class="pill ${badgeClass}">${badgeLabel}</span>
+                  </h2>
+                  <a class="company-link" href="${item.website}" target="_blank" rel="noopener">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
+                    ${domain}
+                  </a>
+                </div>
+              </div>
+
+              <!-- FIT SCORE -->
+              <div class="score-widget">
+                <div>
+                  <div class="section-eyebrow" style="margin-bottom: 2px;">Fit Score</div>
+                  <div class="score-number">${score}<small>/100</small></div>
+                </div>
+                <div class="score-bar-container">
+                  <div class="score-bar-fill" style="width: ${score}%;"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- TWO COLUMN BODY -->
+            <div class="card-grid">
+              
+              <!-- LEFT COLUMN: HIGHLIGHTS & SIGNALS -->
+              <div>
+                <div class="section-eyebrow" style="margin-bottom: 12px;">Research Highlights</div>
+
+                <!-- 1. OVERVIEW -->
+                <div class="highlight-card neutral">
+                  <div class="highlight-card-title">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                    Company Profile
+                  </div>
+                  <div class="highlight-card-body">${b.line_1_overview}</div>
+                </div>
+
+                <!-- 2. PAIN POINT -->
+                <div class="highlight-card pain">
+                  <div class="highlight-card-title">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                    Likely Operational Bottleneck
+                  </div>
+                  <div class="highlight-card-body">${b.line_2_pain_point}</div>
+                </div>
+
+                <!-- 3. BUYING TRIGGER -->
+                <div class="highlight-card trigger">
+                  <div class="highlight-card-title">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                    Verified Buying Catalyst
+                  </div>
+                  <div class="highlight-card-body">${b.line_3_buying_trigger}</div>
+                </div>
+
+                <!-- 4. RUBRIC RATIONALE & SIGNALS -->
+                <div style="margin-top: 14px;">
+                  <div class="section-eyebrow" style="margin-bottom: 6px;">Grounding Signals Ingested</div>
+                  <div style="font-size: 12px; color: var(--text-mid); margin-bottom: 8px;">
+                    <strong>Scoring Rationale:</strong> ${d.fit_score.one_line_reason}
+                  </div>
+                  <div class="news-tray">
+                    ${newsHtml}
+                  </div>
+                </div>
+              </div>
+
+              <!-- RIGHT COLUMN: OUTREACH ASSETS -->
+              <div>
+                <div class="section-eyebrow" style="margin-bottom: 12px;">Drafted Outreach Copy</div>
+                
+                <div class="form-pane">
+                  <!-- LINKEDIN NOTE -->
+                  <div class="field-group">
+                    <div class="field-header">
+                      <span class="field-label">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                        LinkedIn Connection Note
+                      </span>
+                      <span class="char-badge" id="counter-${item.id}">${liText.length}/300</span>
+                    </div>
+                    <textarea 
+                      id="li-input-${item.id}" 
+                      rows="3" 
+                      oninput="handleCharCount('${item.id}')"
+                    >${liText}</textarea>
+                  </div>
+
+                  <!-- EMAIL SUBJECT -->
+                  <div class="field-group">
+                    <div class="field-header">
+                      <span class="field-label">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                        Email Subject Line
+                      </span>
+                    </div>
+                    <input type="text" id="subj-input-${item.id}" value="${subjectText}">
+                  </div>
+
+                  <!-- EMAIL BODY -->
+                  <div class="field-group">
+                    <div class="field-header">
+                      <span class="field-label">Email Draft (~85 Words)</span>
+                    </div>
+                    <textarea id="body-input-${item.id}" rows="7">${bodyText}</textarea>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- CARD FOOTER ACTIONS -->
+            <div class="card-footer">
+              <div class="safety-shield">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                Human review required. Nothing is transmitted automatically.
+              </div>
+              <div class="action-cluster">
+                <button class="btn btn-approve" onclick="submitReview('${item.id}', 'approve')">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  Approve As-Is
+                </button>
+                <button class="btn btn-edit" onclick="submitReview('${item.id}', 'edit')">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+                  Save Edits & Approve
+                </button>
+                <button class="btn btn-reject" onclick="submitReview('${item.id}', 'reject')">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                  Reject
+                </button>
+              </div>
+            </div>
+
+          </article>
+        `;
+      }).join('');
+    }
+
+    function handleCharCount(id) {
+      const textarea = document.getElementById(`li-input-${id}`);
+      const counter = document.getElementById(`counter-${id}`);
+      const len = textarea.value.length;
+      counter.innerText = `${len}/300`;
+      if (len > 300) {
+        counter.classList.add('warning');
+      } else {
+        counter.classList.remove('warning');
+      }
+    }
+
+    async function submitReview(itemId, action) {
+      const liNote = document.getElementById(`li-input-${itemId}`).value;
+      const subj = document.getElementById(`subj-input-${itemId}`).value;
+      const body = document.getElementById(`body-input-${itemId}`).value;
+
+      if (action !== 'reject' && liNote.length > 300) {
+        alert('LinkedIn note exceeds the 300 character limit. Please shorten it.');
+        return;
+      }
+
+      if (action === 'reject') {
+        const conf = confirm('Are you sure you want to reject this draft?');
+        if (!conf) return;
+      }
+
+      const payload = {
+        action: action,
+        edited_linkedin_note: liNote,
+        edited_subject: subj,
+        edited_body: body,
+        notes: action === 'reject' ? 'Rejected by reviewer during human gate check' : 'Validated by human reviewer'
+      };
+
+      try {
+        const res = await fetch(`/api/review/${itemId}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+
+        if (!res.ok) throw new Error('Server error updating review status');
+
+        const item = draftsData.find(d => d.id === itemId);
+        if (item) {
+          item.status = action === 'edit' ? 'edited' : (action === 'approve' ? 'approved' : 'rejected');
+          item.edited_linkedin_note = liNote;
+          item.edited_subject = subj;
+          item.edited_body = body;
+        }
+
+        renderCards();
+        updateStats();
+        showToast(`${item ? item.company_name : itemId} marked as ${action.toUpperCase()}!`);
+      } catch (err) {
+        alert(`Error: ${err.message}`);
+      }
+    }
+
+    function viewExportedJson() {
+      window.open('/api/export', '_blank');
+    }
+
+    async function checkApiKeyStatus() {
+      try {
+        const res = await fetch('/api/config/key');
+        if (!res.ok) return;
+        const data = await res.json();
+        const badge = document.getElementById('key-status-pill');
+        if (data.has_key) {
+          badge.className = 'pill pill-green';
+          badge.innerText = `Active: ${data.masked_key}`;
+        } else {
+          badge.className = 'pill pill-amber';
+          badge.innerText = 'Offline Fallback Engine';
+        }
+      } catch (err) {
+        console.warn('Failed to fetch key status:', err);
+      }
+    }
+
+    async function saveGeminiKey() {
+      const input = document.getElementById('gemini-key-input');
+      const keyVal = input.value.trim();
+      if (!keyVal) {
+        alert('Please enter a Gemini API key first.');
+        return;
+      }
+
+      try {
+        const res = await fetch('/api/config/key', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ api_key: keyVal })
+        });
+        if (!res.ok) throw new Error('Failed to save key');
+        input.value = '';
+        await checkApiKeyStatus();
+        showToast('Gemini API key saved & activated!');
+      } catch (err) {
+        alert(`Error: ${err.message}`);
+      }
+    }
+
+    function toggleKeyVisibility() {
+      const input = document.getElementById('gemini-key-input');
+      const btn = document.getElementById('btn-toggle-eye');
+      if (input.type === 'password') {
+        input.type = 'text';
+        btn.innerText = 'Hide';
+      } else {
+        input.type = 'password';
+        btn.innerText = 'Show';
+      }
+    }
+
+    async function runPipelineFromUi() {
+      const btn = document.getElementById('btn-run-pipeline');
+      const originalText = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerText = 'Researching...';
+      showToast('Gathering website & Google News signals...');
+
+      try {
+        const res = await fetch('/api/pipeline/run', { method: 'POST' });
+        if (!res.ok) throw new Error('Pipeline failed');
+        showToast('Enrichment complete! Loading updated cards...');
+        await loadDrafts();
+      } catch (err) {
+        alert(`Error: ${err.message}`);
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = originalText;
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadDrafts();
+      checkApiKeyStatus();
+    });
+  </script>
+</body>
+</html>

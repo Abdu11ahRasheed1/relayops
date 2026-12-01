@@ -1,0 +1,51 @@
+{
+  "seller": {
+    "agency_name": "RelayOps Studio",
+    "founder_name": "Alex Vance",
+    "role": "Head of Automation Architecture",
+    "value_proposition": "We build custom workflow automations and AI triage systems for high-growth B2B teams, eliminating manual data entry, fragmented handoffs, and customer response bottlenecks.",
+    "core_services": [
+      "Automated lead enrichment & routing pipelines",
+      "Customer onboarding & support AI triage copilots",
+      "Cross-platform SaaS sync (CRM, Billing, Product analytics)"
+    ]
+  },
+  "ideal_client_profile": {
+    "target_industry": "B2B SaaS, developer tools, fintech infrastructure, and tech-enabled platforms",
+    "target_headcount": "20 to 500 employees (lean ops teams handling high transaction volume)",
+    "target_roles": ["VP of Operations", "Head of RevOps", "Chief Operating Officer", "Customer Operations Lead"],
+    "negative_signals": ["Pure B2C physical retail", "Solo freelancer shops", "Government agencies with multi-year procurement cycles"]
+  },
+  "tone_guidelines": {
+    "style": "Direct, consultative, peer-to-peer, concise",
+    "banned_phrases": [
+      "game-changer",
+      "revolutionary",
+      "cutting-edge",
+      "hope this email finds you well",
+      "synergy",
+      "unleash AI",
+      "supercharge"
+    ],
+    "linkedin_note_max_chars": 300,
+    "email_target_words": 85
+  },
+  "scoring_rubric": {
+    "b2b_workflow_alignment": {
+      "weight": 30,
+      "description": "Company operates B2B software, infrastructure, or tech-enabled services where internal workflow efficiency directly impacts gross margin."
+    },
+    "automation_potential": {
+      "weight": 30,
+      "description": "High volume of repetitive inputs, customer onboarding touchpoints, data synchronization, or support tickets."
+    },
+    "accessibility_and_size": {
+      "weight": 20,
+      "description": "Optimal team size (20-500 employees) with accessible decision-makers. Massive enterprises (>5000) get lower accessibility scores (8-12/20)."
+    },
+    "trigger_and_momentum": {
+      "weight": 20,
+      "description": "Fresh public signals: feature releases, platform expansions, funding, hiring waves, or public pain points from news."
+    }
+  }
+}

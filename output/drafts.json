@@ -1,0 +1,217 @@
+[
+  {
+    "id": "rev_1_shopify",
+    "company_name": "Shopify",
+    "website": "https://www.shopify.com",
+    "category": "large",
+    "draft": {
+      "company_name": "Shopify",
+      "website": "https://www.shopify.com",
+      "category": "large",
+      "research_brief": {
+        "line_1_overview": "Shopify is a global commerce and SaaS ecosystem supporting millions of enterprise and independent merchants.",
+        "line_2_pain_point": "Coordinating complex merchant integrations and data synchronization across disparate ERP and CRM silos at scale.",
+        "line_3_buying_trigger": "Recent platform momentum: 'How Far Did Shopify Stock Outrun Its Software Peers? - Yahoo Finance'"
+      },
+      "fit_score": {
+        "score": 81,
+        "one_line_reason": "Massive automation surface (28/30) and strong B2B fit (28/30), but accessibility is low for boutique outreach (9/20)."
+      },
+      "linkedin_note": "Hi from RelayOps Studio\u2014been following Shopify's growth. Noticed your push around recent platform momentum. We help scaling teams automate customer onboarding and ops triage without engineering drag. Would love to connect and follow your journey!",
+      "email_draft": {
+        "subject": "quick question on Shopify's ops workflows",
+        "body": "Hi team,\n\nNoticed Shopify's recent momentum with recent platform momentum: 'how far did shopify stock outrun its softwa. As your transaction and customer volume scales, manual handoffs between intake, CRM, and support often start eating up high-value ops hours.\n\nAt RelayOps Studio, we build lightweight AI triage copilots and automated routing pipelines for B2B teams so your team stays lean.\n\nOpen to a brief 10-minute chat next Tuesday to compare notes?"
+      },
+      "evidence_cited": [
+        "Google News: How Far Did Shopify Stock Outrun Its Software Peers? - Yahoo Finance",
+        "Website: Try Shopify free. Build or grow your business fast with AI. Get more than ecommerce softwa..."
+      ],
+      "confidence": "high",
+      "warnings": []
+    },
+    "evidence": {
+      "website_status": "success",
+      "website_title": "Shopify: The All-in-One Commerce Platform for Businesses - Shopify",
+      "website_snippet": "Key Headings:\n- Be the next AI all-star\n- store they line up for\n- Your brand has entered the\u00a0chat\n- Show up everywhere. Without going anywhere.\n- Grow around the\u00a0world\n- For anyone from entrepreneurs to enterprise\n- Meet your secret weapon,\u00a0Sidekick\n- Your very own commerce AI\n\nContent:\nYou could b",
+      "news_query": "\"Shopify\" (\"shopify.com\" OR ecommerce OR software OR platform)",
+      "news_count": 4,
+      "news_items": [
+        {
+          "title": "How Far Did Shopify Stock Outrun Its Software Peers? - Yahoo Finance",
+          "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQNUhtbDdTZzdack1Zcjh1dWFGV0hVV2JLaTNaOGJHU1FYdU03S2lqaTY5aHRkWlNEZ0c0Sk44NjljNXlqSjFEVGNDN3F1eDZ1VVRaeGF0QjNWRXVKU19vYWR1YlBfazdtVXprQjktbm05cEJzemt6QV9IejZEb1paekpLXzRhb3RRSVRTQTVyOUVaTWRpTTVlNg?oc=5",
+          "published": "Mon, 30 Nov 2026 15:02:40 GMT",
+          "source": "Yahoo Finance",
+          "is_relevant": true
+        },
+        {
+          "title": "How To Start an Ecommerce Business in 2027 - Shopify",
+          "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBnVmtVQkNucW1KS0o0anVIYWhRRmhSUUExaFFmdnJvRERJY0ZSaHlnVjN2dmJjQWtJR2NraC1MVk92bVNWX05ZUEtOOVN6NjZSN1MxZWdWNG5lWFVzVU91Z0ZPaDRTbmdN?oc=5",
+          "published": "Wed, 18 Nov 2026 08:00:00 GMT",
+          "source": "Shopify",
+          "is_relevant": true
+        },
+        {
+          "title": "What Is Shopify and How Does It Work? (2027) - Shopify",
+          "link": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE1JWFYzZG9OamFCQzVsREVCMFcxUHp1Zm5GT3NfQ2d1bGFEMVBxQm1ZaW1WRjVoWXVHRjNodVM0eW92ODFXaTlSNXU4cEd1Q2czWGRteWp1Yw?oc=5",
+          "published": "Fri, 23 Oct 2026 07:00:00 GMT",
+          "source": "Shopify",
+          "is_relevant": true
+        },
+        {
+          "title": "Ecommerce Laws: A Guide for Online Stores (2026) - Shopify",
+          "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5qM3FXNGt4WWRmRy1tZ2ItaUxLNUdFUUNkOHlxUGRyUzJ2VDRPUVhBYWIxZ2xqemwzT3l4ei1hRHl3Nm1yOUl3SFRUbGl5VU5ZdUVoOFln?oc=5",
+          "published": "Mon, 02 Nov 2026 08:00:00 GMT",
+          "source": "Shopify",
+          "is_relevant": true
+        }
+      ]
+    },
+    "status": "pending_review",
+    "created_at": "2026-12-01T02:07:32.881367"
+  },
+  {
+    "id": "rev_2_cal.com",
+    "company_name": "Cal.com",
+    "website": "https://cal.com",
+    "category": "small",
+    "draft": {
+      "company_name": "Cal.com",
+      "website": "https://cal.com",
+      "category": "small",
+      "research_brief": {
+        "line_1_overview": "Cal.com is a high-growth infrastructure platform focused on developer-friendly, open scheduling automation.",
+        "line_2_pain_point": "Managing rapid user onboarding and partner integration requests with a lean, specialized engineering team.",
+        "line_3_buying_trigger": "Recent product update: 'Cal.com\u2019s Free Plan Beats Calendly Until a Team Needs Routing - Quasa.io'"
+      },
+      "fit_score": {
+        "score": 90,
+        "one_line_reason": "Prime mid-market/startup profile with accessible founders (19/20) and high desire for workflow efficiency (26/30)."
+      },
+      "linkedin_note": "Hi from RelayOps Studio\u2014been following Cal.com's growth. Noticed your push around recent product update. We help scaling teams automate customer onboarding and ops triage without engineering drag. Would love to connect and follow your journey!",
+      "email_draft": {
+        "subject": "quick question on Cal.com's ops workflows",
+        "body": "Hi team,\n\nNoticed Cal.com's recent momentum with recent product update: 'cal.com\u2019s free plan beats calendly until a tea. As your transaction and customer volume scales, manual handoffs between intake, CRM, and support often start eating up high-value ops hours.\n\nAt RelayOps Studio, we build lightweight AI triage copilots and automated routing pipelines for B2B teams so your team stays lean.\n\nOpen to a brief 10-minute chat next Tuesday to compare notes?"
+      },
+      "evidence_cited": [
+        "Google News: Cal.com\u2019s Free Plan Beats Calendly Until a Team Needs Routing - Quasa.io",
+        "Website: The highest-rated scheduling system that helps you grow your business and better find time..."
+      ],
+      "confidence": "high",
+      "warnings": []
+    },
+    "evidence": {
+      "website_status": "success",
+      "website_title": "Cal.com | Scheduling Software for Online Bookings",
+      "website_snippet": "Key Headings:\n- Where people Intro call 30m Booked 12:30 AM 12:30 PM find the time to meet\n- Finding a time took a week of emails. Now it's one link.\n- One assistant, wherever you ask.\n- Bookings since September\n- One calendar for every way people meet.\n- Booking pages\n- Routing\n- Round robin\n\nConte",
+      "news_query": "\"Cal.com\" (\"cal.com\" OR scheduling OR software)",
+      "news_count": 4,
+      "news_items": [
+        {
+          "title": "Cal.com\u2019s Free Plan Beats Calendly Until a Team Needs Routing - Quasa.io",
+          "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPLXV1MlVTc1hNVEs4MVhlM0t0WlRkRmhCVTJvUWVmSU5PR1J0RjFrS0pjTWN6YTdzQzN4aVdSQzV4THV4MFh2TDNpNF9tZTQzdlIydU5tc1dBc3pyREo2dmdoY3E0UGhXZm81cnpnSURId1ZudU1QYkJBUmNsRnJQeUpXNlNpbVI4djZQdTA1QQ?oc=5",
+          "published": "Wed, 18 Nov 2026 15:10:00 GMT",
+          "source": "Quasa.io",
+          "is_relevant": true
+        },
+        {
+          "title": "8 Best Appointment Scheduling Software for 2027: My Top Picks - G2 Learn Hub",
+          "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFAycmUyR2hBMWJoX19WdnduNDRUSzlvd3VHZVV3REluWWNWYXR5UlpfMHV5MWEwS0ZGVjhVZWhQTFRXSHRPemN3MENRVVk3ODlJbzVnOC1XX0ZuZkE1bkM3anRlam9qQWhf0gF4QVVfeXFMUHFIVE9DUXg0VTZPSnZsZHFjaXUtV2gyektvemN3Y0NkLVB4ZmRJQm1pZVc3dXl1azRCcnBTc0haRzVDRnFLSG5XUzJyR25HSGZxWUJUT0l4Nk1LbHBwbkU5OFE4a2pzNVk0Z1dtVlEtRVg1TVBVLVpx?oc=5",
+          "published": "Mon, 23 Nov 2026 13:53:20 GMT",
+          "source": "G2 Learn Hub",
+          "is_relevant": true
+        },
+        {
+          "title": "Cal.com goes private: A security reckoning for open source - The New Stack",
+          "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9KMGVLVWt4QkJBQXN6bzBDcWtTYWFWZ01WX3VZUFY3bWwxaGFlRnV6UWxQLURZbW5VbEM0QU5YMWY4bnRxSXdYQkxiZEg0XzJBay1FUVZHTFM4Mzk1MFpBSW53?oc=5",
+          "published": "Wed, 15 Apr 2026 07:00:00 GMT",
+          "source": "The New Stack",
+          "is_relevant": true
+        },
+        {
+          "title": "Cal.com Goes Close Source Because \"AI Can Easily Exploit Open Source Software\" - It's FOSS",
+          "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9Qb3EtZXBOWXI3Q2c3d1FialFYUnh3UlEwNkcyMVd3MnQ1QV94ckd2OUJfam53aEJsNkEwbW5RVU9IenlPTnl3LVFxLVlYR2FZUHlfYlhZclBWUlpwbWkw?oc=5",
+          "published": "Fri, 17 Apr 2026 07:00:00 GMT",
+          "source": "It's FOSS",
+          "is_relevant": true
+        }
+      ]
+    },
+    "status": "pending_review",
+    "created_at": "2026-12-01T02:07:36.268317"
+  },
+  {
+    "id": "rev_3_mercury",
+    "company_name": "Mercury",
+    "website": "https://mercury.com",
+    "category": "generic_name",
+    "draft": {
+      "company_name": "Mercury",
+      "website": "https://mercury.com",
+      "category": "generic_name",
+      "research_brief": {
+        "line_1_overview": "Mercury provides modern banking and financial operations infrastructure built specifically for startups and scaling companies.",
+        "line_2_pain_point": "Automating compliance handoffs, account verification triage, and financial API edge cases under heavy volume.",
+        "line_3_buying_trigger": "Recent news signal: 'Mercury Alternatives for Startups and Small-Business Banking - NerdWallet'"
+      },
+      "fit_score": {
+        "score": 88,
+        "one_line_reason": "High transaction volume makes automated triage critical (27/30); strong fintech B2B alignment (28/30)."
+      },
+      "linkedin_note": "Hi from RelayOps Studio\u2014been following Mercury's growth. Noticed your push around recent news signal. We help scaling teams automate customer onboarding and ops triage without engineering drag. Would love to connect and follow your journey!",
+      "email_draft": {
+        "subject": "quick question on Mercury's ops workflows",
+        "body": "Hi team,\n\nNoticed Mercury's recent momentum with recent news signal: 'mercury alternatives for startups and small-busin. As your transaction and customer volume scales, manual handoffs between intake, CRM, and support often start eating up high-value ops hours.\n\nAt RelayOps Studio, we build lightweight AI triage copilots and automated routing pipelines for B2B teams so your team stays lean.\n\nOpen to a brief 10-minute chat next Tuesday to compare notes?"
+      },
+      "evidence_cited": [
+        "Google News: Mercury Alternatives for Startups and Small-Business Banking - NerdWallet",
+        "Website: Everything you do with money. All in one place. Apply in 10 minutes for business banking t..."
+      ],
+      "confidence": "high",
+      "warnings": []
+    },
+    "evidence": {
+      "website_status": "success",
+      "website_title": "Online Business Banking For Startups, Small Businesses & Scaling Companies",
+      "website_snippet": "Key Headings:\n- Radically different banking\n- Business banking & more\n- Cards & expense management\n- Payments & invoicing\n- Accounting\n- Loved by 450K + of the most ambitious entrepreneurs on the planet\n- Apply online in 10 minutes\n- Get a credit card instantly\n\nContent:\nManage your business finance",
+      "news_query": "\"Mercury\" (\"mercury.com\" OR banking OR startup)",
+      "news_count": 4,
+      "news_items": [
+        {
+          "title": "Mercury Alternatives for Startups and Small-Business Banking - NerdWallet",
+          "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5zX0t2MGNLXzdHODBkN3BJM2lVZ2ExbmtCYTZWTWJUVjFOODFvdGw3MWR4WUxyRmpicDlKRi1ZZUhBV1FHWG5tSFY5eFRZbUR4bnpQM1dZd296bndkM1NVQVFGYWhuVG93TDVQUXVMM25udzcwRXhEOE13?oc=5",
+          "published": "Fri, 13 Nov 2026 08:00:00 GMT",
+          "source": "NerdWallet",
+          "is_relevant": true
+        },
+        {
+          "title": "Mercury gets FDIC nod - Banking Dive",
+          "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5WZGFvejExQ0FqM2h0Z2sxUDRiTC1aUXFvallWVjRHb1lmQVg0ZGNFU0dzMGRPVnVfTFFfcXc0RHg5ZFhDSXZpa0JrNy1aSXp2X29yRlgwbGRINnpLQW9JLXZERVFDWVc3Y3Q4ZUdiWQ?oc=5",
+          "published": "Thu, 10 Sep 2026 07:00:00 GMT",
+          "source": "Banking Dive",
+          "is_relevant": true
+        },
+        {
+          "title": "Mercury Rolls Out AI Assistant for Banking Tasks - Banking Exchange",
+          "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQX19qSl9SQndaYTNtWDJ6S2NHTXJRTkRVQVJzeHRjVUp1TWd1aTMyY09MYkFSbGo3MHZHdzJENmt4SEIzUnRsN3hNQk43RjNxcWE3bFVCNG96RzdXLW55bUFMZ2F0d3o5cjlKYS1fZ1BtWkFCT2VtVk8wR3YyVlM4em5rbmdjMXJSR3I4aEowSEpFWjBZTkRZcTg0dXZCTzNBNGFJ?oc=5",
+          "published": "Wed, 17 Jun 2026 07:00:00 GMT",
+          "source": "Banking Exchange",
+          "is_relevant": true
+        },
+        {
+          "title": "Fintech firm Mercury hits $5.2 billion valuation after funding round, up 49% in 14 months - CNBC",
+          "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNb3Yxc0U3UVNFTWVNdURiSHlEa0ZXMHJmM18yeWlxaW1OUDFoRGNaRWVoMHZtblFoSEZxSVdrem5YTEVuampkRURUYXRtZXpLcXlLaEJ3V2JnVGlZZ0JQcEIyblBfODRzV3pNQnVBQjM1dGJ0Z21FbUFDWXBId3dFYXEySjJHMDZuRlFHalRB0gGTAUFVX3lxTE4xcG92WHdCaEVwcVVVdTU0alVQOUR1ejkzazRLVGx1bTlDTXRlTmdORXctcnpSY0R6YlBuSXVDNkdvbFEydGNPN29wS0hxMHUzaUpaanI0Z2prT2RoQ1RQOFBrUjkycmdIbHBGQ0dhSEQybWktVVV2WnZwVTRvOTRJS0dRWjdKTlRiUGxCYVNPU1JVdw?oc=5",
+          "published": "Wed, 20 May 2026 07:00:00 GMT",
+          "source": "CNBC",
+          "is_relevant": true
+        }
+      ]
+    },
+    "status": "approved",
+    "created_at": "2026-12-01T02:07:38.668735",
+    "reviewed_at": "2026-12-01T13:48:47.228550",
+    "reviewer_notes": "Validated by human reviewer",
+    "edited_linkedin_note": "Hi from RelayOps Studio\u2014been following Mercury's growth. Noticed your push around recent news signal. We help scaling teams automate customer onboarding and ops triage without engineering drag. Would love to connect and follow your journey!",
+    "edited_subject": "quick question on Mercury's ops workflows",
+    "edited_body": "Hi team,\n\nNoticed Mercury's recent momentum with recent news signal: 'mercury alternatives for startups and small-busin. As your transaction and customer volume scales, manual handoffs between intake, CRM, and support often start eating up high-value ops hours.\n\nAt RelayOps Studio, we build lightweight AI triage copilots and automated routing pipelines for B2B teams so your team stays lean.\n\nOpen to a brief 10-minute chat next Tuesday to compare notes?"
+  }
+]

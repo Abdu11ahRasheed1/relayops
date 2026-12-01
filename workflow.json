@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "name": "ai_outreach_research_and_review_workflow",
+  "version": "1.0.0",
+  "description": "Autonomous workflow for company research, signal ingestion, multi-asset outreach drafting, and human-in-the-loop validation.",
+  "configuration_source": "./config.json",
+  "targets_source": "./targets.json",
+  "output_paths": {
+    "drafts": "./output/drafts.json",
+    "reviewed_export": "./output/reviewed_export.json"
+  },
+  "pipeline_stages": [
+    {
+      "stage_id": "ingest_targets",
+      "type": "input",
+      "description": "Loads company list (name and website) from JSON",
+      "fault_tolerance": {
+        "on_invalid_row": "skip_with_warning"
+      }
+    },
+    {
+      "stage_id": "fetch_public_information",
+      "type": "enrichment",
+      "actions": [
+        {
+          "name": "scrape_website",
+          "timeout_seconds": 10,
+          "max_chars": 4000,
+          "headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+          },
+          "fallback_on_failure": "mark_website_failed_and_proceed"
+        },
+        {
+          "name": "fetch_google_news_rss",
+          "max_items": 5,
+          "disambiguation_strategy": "exact_quote_with_domain_and_industry_keywords",
+          "fallback_on_failure": "mark_news_empty_and_proceed"
+        }
+      ]
+    },
+    {
+      "stage_id": "generate_ai_outreach",
+      "type": "llm_generation",
+      "models_supported": [
+        "gemini-2.0-flash",
+        "gemini-1.5-flash",
+        "groq/llama-3.3-70b",
+        "groq/llama-3.1-8b",
+        "ollama/llama3.2",
+        "deterministic_offline_engine"
+      ],
+      "structured_output_schema": {
+        "research_brief": {
+          "line_1_overview": "string",
+          "line_2_pain_point": "string",
+          "line_3_buying_trigger": "string"
+        },
+        "fit_score": {
+          "score": "integer (0-100)",
+          "one_line_reason": "string"
+        },
+        "linkedin_note": "string (<= 300 characters)",
+        "email_draft": {
+          "subject": "string",
+          "body": "string"
+        },
+        "evidence_cited": ["string"],
+        "confidence": "high | medium | low",
+        "warnings": ["string"]
+      },
+      "retry_policy": {
+        "max_retries": 2,
+        "on_schema_error": "self_heal_or_stub_fallback",
+        "crash_on_failure": false
+      }
+    },
+    {
+      "stage_id": "human_in_the_loop_review",
+      "type": "review_gate",
+      "description": "Blocks automatic transmission. Requires human user to Approve, Edit, or Reject each item.",
+      "ui_mode": "web_interface",
+      "actions_allowed": ["approve", "edit", "reject"],
+      "ready_condition": "status IN ['approved', 'edited']"
+    }
+  ]
+}

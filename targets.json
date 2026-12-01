@@ -1,0 +1,20 @@
+[
+  {
+    "company_name": "Shopify",
+    "website": "https://www.shopify.com",
+    "category": "large",
+    "notes": "Global commerce platform powering millions of businesses worldwide."
+  },
+  {
+    "company_name": "Cal.com",
+    "website": "https://cal.com",
+    "category": "small",
+    "notes": "Open-source scheduling infrastructure and B2B calendar scheduling platform."
+  },
+  {
+    "company_name": "Mercury",
+    "website": "https://mercury.com",
+    "category": "generic_name",
+    "notes": "Fintech and banking platform built for startups, venture-backed companies, and high-growth businesses."
+  }
+]
