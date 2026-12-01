@@ -662,6 +662,25 @@
     </div>
   </div>
 
+  <!-- ADD NEW TARGET COMPANY -->
+  <div class="config-strip" style="margin-top: -14px; margin-bottom: 24px;">
+    <div class="config-header">
+      <div class="section-eyebrow">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+        Add New Company Draft
+      </div>
+      <div class="pill pill-slate">Live Scrape + News + Draft</div>
+    </div>
+    <div class="config-row">
+      <input type="text" id="new-company-url" placeholder="Enter website URL (e.g. https://linear.app or stripe.com)" style="flex: 2;">
+      <input type="text" id="new-company-name" placeholder="Company name (optional, auto-detected)" style="flex: 1; min-width: 180px;">
+      <button class="btn btn-primary" id="btn-add-company" onclick="addCompanyFromUi()">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+        Research &amp; Add Draft
+      </button>
+    </div>
+  </div>
+
   <!-- TARGET COMPANIES PIPELINE -->
   <main id="cards-container">
     <div style="text-align: center; padding: 48px; color: var(--text-low);">
@@ -1048,6 +1067,49 @@
       } finally {
         btn.disabled = false;
         btn.innerHTML = originalText;
+      }
+    }
+
+    async function addCompanyFromUi() {
+      const urlInput = document.getElementById('new-company-url');
+      const nameInput = document.getElementById('new-company-name');
+      const btn = document.getElementById('btn-add-company');
+      const website = urlInput.value.trim();
+
+      if (!website) {
+        alert('Please enter a company website URL.');
+        urlInput.focus();
+        return;
+      }
+
+      const originalHtml = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerText = 'Researching...';
+      showToast(`Fetching website & news for ${website}...`);
+
+      try {
+        const res = await fetch('/api/companies', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            website: website,
+            company_name: nameInput.value.trim() || null
+          })
+        });
+        if (!res.ok) {
+          const errData = await res.json();
+          throw new Error(errData.detail || 'Failed to add company');
+        }
+        const data = await res.json();
+        urlInput.value = '';
+        nameInput.value = '';
+        await loadDrafts();
+        showToast(`Added draft for ${data.item.company_name}!`);
+      } catch (err) {
+        alert(`Error: ${err.message}`);
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = originalHtml;
       }
     }
 

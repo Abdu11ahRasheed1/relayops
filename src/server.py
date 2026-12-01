@@ -51,6 +51,12 @@ class ApiKeyPayload(BaseModel):
     api_key: str
 
 
+class AddCompanyPayload(BaseModel):
+    website: str
+    company_name: Optional[str] = None
+    category: Optional[str] = "target"
+
+
 def _load_drafts():
     if not os.path.exists(DRAFTS_PATH):
         return []
@@ -206,6 +212,108 @@ def save_api_key(payload: ApiKeyPayload):
         "message": "Gemini API key saved successfully.",
         "masked_key": masked
     }
+
+
+@app.post("/api/companies")
+def add_company_draft(payload: AddCompanyPayload):
+    """Researches a new company by website URL and adds a pending_review draft."""
+    import re
+    import urllib.parse
+    from src.models import CompanyTarget
+    from src.fetcher import IntelligenceFetcher
+    from src.generator import OutreachGenerator
+
+    raw_url = payload.website.strip()
+    if not raw_url:
+        raise HTTPException(status_code=400, detail="Website URL is required.")
+    if not raw_url.startswith(("http://", "https://")):
+        raw_url = f"https://{raw_url}"
+
+    parsed = urllib.parse.urlparse(raw_url)
+    host = parsed.netloc.replace("www.", "").strip()
+    if not host:
+        raise HTTPException(status_code=400, detail="Invalid website URL.")
+
+    inferred_name = host.split(".")[0].replace("-", " ").replace("_", " ").title()
+    company_name = (payload.company_name or "").strip() or inferred_name
+    category = (payload.category or "target").strip() or "target"
+
+    target = CompanyTarget(company_name=company_name, website=raw_url, category=category)
+    fetcher = IntelligenceFetcher(timeout=10.0)
+    generator = OutreachGenerator(config_path="config.json")
+
+    slug = re.sub(r"[^a-z0-9]+", "_", company_name.lower()).strip("_") or "company"
+    drafts = _load_drafts()
+    record_id = f"rev_{len(drafts) + 1}_{slug}_{int(datetime.now().timestamp())}"
+
+    try:
+        evidence = fetcher.collect_company_evidence(target)
+        draft = generator.generate_draft(evidence)
+        record = {
+            "id": record_id,
+            "company_name": company_name,
+            "website": raw_url,
+            "category": category,
+            "draft": draft.model_dump(),
+            "evidence": {
+                "website_status": evidence.website_data.status,
+                "website_title": evidence.website_data.title,
+                "website_snippet": evidence.website_data.content_snippet[:300] if evidence.website_data.content_snippet else None,
+                "news_query": evidence.query_used_for_news,
+                "news_count": len(evidence.news_items),
+                "news_items": [n.model_dump() for n in evidence.news_items],
+            },
+            "status": "pending_review",
+            "created_at": datetime.now().isoformat(),
+        }
+    except Exception as err:
+        record = {
+            "id": record_id,
+            "company_name": company_name,
+            "website": raw_url,
+            "category": category,
+            "draft": {
+                "company_name": company_name,
+                "website": raw_url,
+                "category": category,
+                "research_brief": {
+                    "line_1_overview": f"Profile for {company_name} could not be fully fetched.",
+                    "line_2_pain_point": "Manual verification required.",
+                    "line_3_buying_trigger": "Review company website directly.",
+                },
+                "fit_score": {
+                    "score": 0,
+                    "one_line_reason": f"Automated research failed due to error: {str(err)}",
+                },
+                "linkedin_note": f"Hi from RelayOps Studio—would love to connect and follow {company_name}'s journey!",
+                "email_draft": {
+                    "subject": f"quick question on {company_name}",
+                    "body": "Hi team, reaching out to learn more about your operational workflow needs.",
+                },
+                "evidence_cited": [],
+                "confidence": "low",
+                "warnings": [str(err)],
+            },
+            "evidence": {"website_status": "failed", "news_count": 0, "news_items": []},
+            "status": "pending_review",
+            "created_at": datetime.now().isoformat(),
+        }
+
+    # Prepend so the newly added company appears at the top of the review queue
+    drafts.insert(0, record)
+    _save_drafts(drafts)
+
+    # Also persist to targets.json if not already listed
+    targets_path = "targets.json"
+    if os.path.exists(targets_path):
+        with open(targets_path, "r", encoding="utf-8") as tf:
+            targets_list = json.load(tf)
+        if not any(t.get("website", "").rstrip("/") == raw_url.rstrip("/") for t in targets_list):
+            targets_list.insert(0, {"company_name": company_name, "website": raw_url, "category": category})
+            with open(targets_path, "w", encoding="utf-8") as tf:
+                json.dump(targets_list, tf, indent=2)
+
+    return {"status": "success", "item": record}
 
 
 @app.post("/api/pipeline/run")
