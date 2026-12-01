@@ -121,7 +121,7 @@ INSTRUCTIONS:
         if not self.gemini_key:
             return None
 
-        url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key={self.gemini_key}"
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key={self.gemini_key}"
         payload = {
             "contents": [
                 {"role": "user", "parts": [{"text": f"{system_prompt}\n\n{user_prompt}"}]}
@@ -133,7 +133,7 @@ INSTRUCTIONS:
         }
 
         try:
-            with httpx.Client(timeout=25.0) as client:
+            with httpx.Client(timeout=45.0) as client:
                 res = client.post(url, json=payload)
                 if res.status_code == 200:
                     data = res.json()
@@ -162,7 +162,7 @@ INSTRUCTIONS:
         }
 
         try:
-            with httpx.Client(timeout=25.0) as client:
+            with httpx.Client(timeout=45.0) as client:
                 res = client.post(url, headers=headers, json=payload)
                 if res.status_code == 200:
                     data = res.json()
