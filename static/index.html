@@ -1010,6 +1010,10 @@
                   <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
                   Reject
                 </button>
+                <button class="btn btn-secondary" onclick="deleteDraft('${item.id}', '${item.company_name.replace(/'/g, "\\'")}')" title="Delete this draft">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                  Delete
+                </button>
               </div>
             </div>
 
@@ -1075,6 +1079,21 @@
         renderCards();
         updateStats();
         showToast(`${item ? item.company_name : itemId} marked as ${action.toUpperCase()}!`);
+      } catch (err) {
+        alert(`Error: ${err.message}`);
+      }
+    }
+
+    async function deleteDraft(itemId, companyName) {
+      if (!confirm(`Delete the draft for ${companyName}?`)) return;
+      try {
+        const res = await fetch(`/api/drafts/${itemId}`, { method: 'DELETE' });
+        if (!res.ok) {
+          const err = await res.json();
+          throw new Error(err.detail || 'Failed to delete draft');
+        }
+        showToast(`Deleted draft for ${companyName}.`);
+        await loadDrafts();
       } catch (err) {
         alert(`Error: ${err.message}`);
       }

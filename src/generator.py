@@ -209,7 +209,7 @@ INSTRUCTIONS:
             trigger = f"Recent product update: '{top_news}'" if top_news else "Active ecosystem expansion and enterprise scheduling tier adoption."
             reason = "Prime mid-market/startup profile with accessible founders (19/20) and high desire for workflow efficiency (26/30)."
 
-        else:
+        elif cat == "generic_name" or name.lower() == "mercury":
             # Generic name category (e.g. Mercury)
             auto_score = 27
             access_score = 15
@@ -219,8 +219,38 @@ INSTRUCTIONS:
             trigger = f"Recent news signal: '{top_news}'" if top_news else "Launch of automated financial workflows and treasury services."
             reason = "High transaction volume makes automated triage critical (27/30); strong fintech B2B alignment (28/30)."
 
+        else:
+            # Dynamic synthesis from actual scraped website & news evidence
+            corpus = f"{web.title or ''} {web.description or ''} {web.content_snippet or ''} {top_news or ''}".lower()
+            is_b2c_gaming = any(kw in corpus for kw in ["game", "gaming", "play ", "fortnite", "epic games", "esports", "player", "entertainment", "retail", "storefront"])
+            is_b2b = any(kw in corpus for kw in ["b2b", "saas", "api", "workflow", "enterprise", "platform", "developer", "analytics", "crm", "fintech", "software", "teams"])
+
+            if is_b2c_gaming and not is_b2b:
+                b2b_score = 8
+                auto_score = 14
+                access_score = 8
+                trigger_score = 12 if top_news else 8
+                reason = "Low B2B alignment (8/30): primarily a B2C gaming/entertainment brand outside our B2B SaaS ICP."
+                pain = "High-volume player support triage and community moderation rather than B2B SaaS RevOps workflows."
+            else:
+                b2b_score = 25 if is_b2b else (18 if has_web else 12)
+                auto_score = 23 if has_web else 14
+                access_score = 16
+                trigger_score = 16 if top_news else 10
+                reason = f"Synthesized from live site & news signals: {'strong B2B/software alignment' if is_b2b else 'moderate operational fit'} ({b2b_score}/30)."
+                pain = "Manual handoffs across customer onboarding, support triage, and internal data sync as volume grows."
+
+            if web.description:
+                overview = web.description[:200].rstrip(".") + "."
+            elif web.title:
+                overview = f"{name} ({web.title[:120]})."
+            else:
+                overview = f"{name} ({evidence.website}) — website content could not be extracted; manual review recommended."
+
+            trigger = f"Recent news signal: '{top_news}'" if top_news else "No recent public news trigger detected; verify company updates manually."
+
         total_score = b2b_score + auto_score + access_score + trigger_score
-        total_score = min(96, max(40, total_score))
+        total_score = min(96, max(25, total_score))
 
         # Build LinkedIn note strictly <= 300 chars
         li_note = f"Hi from {self.seller['agency_name']}—been following {name}'s growth. Noticed your push around {trigger.split(':')[0].lower()}. We help scaling teams automate customer onboarding and ops triage without engineering drag. Would love to connect and follow your journey!"

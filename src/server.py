@@ -204,6 +204,32 @@ def list_drafts():
     return JSONResponse(content=_load_drafts())
 
 
+@app.delete("/api/drafts/{item_id}")
+def delete_draft(item_id: str):
+    """Deletes a company draft from drafts.json, targets.json, and syncs reviewed_export.json."""
+    drafts = _load_drafts()
+    target_item = next((d for d in drafts if d["id"] == item_id), None)
+    if not target_item:
+        raise HTTPException(status_code=404, detail=f"Draft '{item_id}' not found.")
+
+    updated_drafts = [d for d in drafts if d["id"] != item_id]
+    _save_drafts(updated_drafts)
+    _sync_reviewed_export()
+
+    # Also remove from targets.json if present so Re-run Research won't re-add it
+    targets_path = "targets.json"
+    if os.path.exists(targets_path):
+        with open(targets_path, "r", encoding="utf-8") as tf:
+            targets_list = json.load(tf)
+        target_url = target_item.get("website", "").rstrip("/")
+        filtered = [t for t in targets_list if t.get("website", "").rstrip("/") != target_url]
+        if len(filtered) != len(targets_list):
+            with open(targets_path, "w", encoding="utf-8") as tf:
+                json.dump(filtered, tf, indent=2)
+
+    return {"status": "success", "deleted_id": item_id}
+
+
 @app.post("/api/review/{item_id}")
 def update_review(item_id: str, payload: ReviewPayload):
     """Processes an Approve, Edit, or Reject decision for a specific company."""
