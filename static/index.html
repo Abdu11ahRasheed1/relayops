@@ -761,7 +761,7 @@
 
     async function loadDrafts() {
       try {
-        const res = await fetch('/api/drafts');
+        const res = await fetch('/api/drafts', { cache: 'no-store' });
         if (!res.ok) throw new Error('Failed to load drafts');
         draftsData = await res.json();
         renderCards();
@@ -1092,8 +1092,10 @@
           const err = await res.json();
           throw new Error(err.detail || 'Failed to delete draft');
         }
+        draftsData = draftsData.filter(d => d.id !== itemId);
+        renderCards();
+        updateStats();
         showToast(`Deleted draft for ${companyName}.`);
-        await loadDrafts();
       } catch (err) {
         alert(`Error: ${err.message}`);
       }
@@ -1209,7 +1211,9 @@
         const data = await res.json();
         urlInput.value = '';
         nameInput.value = '';
-        await loadDrafts();
+        draftsData.unshift(data.item);
+        renderCards();
+        updateStats();
         showToast(`Added draft for ${data.item.company_name}!`);
       } catch (err) {
         alert(`Error: ${err.message}`);
