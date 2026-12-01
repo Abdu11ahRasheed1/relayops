@@ -1,5 +1,146 @@
 [
   {
+    "id": "rev_5_daraz_1796119810",
+    "company_name": "Daraz",
+    "website": "https://www.daraz.pk/",
+    "category": "target",
+    "draft": {
+      "company_name": "Daraz",
+      "website": "https://www.daraz.pk/",
+      "category": "target",
+      "research_brief": {
+        "line_1_overview": "Pakistan's Best Online Shopping Store with 15+ Million Products at Resounding Discounts in Karachi, Lahore, Islamabad All Across Pakistan with Cash on Delivery (COD). Pick Your Favorite Mobiles, Appli.",
+        "line_2_pain_point": "High-volume player support triage and community moderation rather than B2B SaaS RevOps workflows.",
+        "line_3_buying_trigger": "Recent news signal: 'Daraz launches AI ChatBot AskDaraz - Retail Asia'"
+      },
+      "fit_score": {
+        "score": 42,
+        "one_line_reason": "Low B2B alignment (8/30): primarily a B2C gaming/entertainment brand outside our B2B SaaS ICP."
+      },
+      "linkedin_note": "Hi from RelayOps Studio\u2014been following Daraz's growth. Noticed your push around recent news signal. We help scaling teams automate customer onboarding and ops triage without engineering drag. Would love to connect and follow your journey!",
+      "email_draft": {
+        "subject": "quick question on Daraz's ops workflows",
+        "body": "Hi team,\n\nNoticed Daraz's recent momentum with recent news signal: 'daraz launches ai chatbot askdaraz - retail asia'. As your transaction and customer volume scales, manual handoffs between intake, CRM, and support often start eating up high-value ops hours.\n\nAt RelayOps Studio, we build lightweight AI triage copilots and automated routing pipelines for B2B teams so your team stays lean.\n\nOpen to a brief 10-minute chat next Tuesday to compare notes?"
+      },
+      "evidence_cited": [
+        "Google News: Daraz launches AI ChatBot AskDaraz - Retail Asia",
+        "Website: Pakistan's Best Online Shopping Store with 15+ Million Products at Resounding Discounts in..."
+      ],
+      "confidence": "high",
+      "warnings": []
+    },
+    "evidence": {
+      "website_status": "success",
+      "website_title": "Online Shopping in Pakistan: Fashion, Electronics & Groceries - Daraz.pk",
+      "website_snippet": "Key Headings:\n- Customer Care\n- Daraz\n- Payment Methods\n- Verified by\n- How Daraz Transformed Online Shopping in Pakistan\n\nContent:\nApple iPhone 18 Pro Max - 256 GB\nDawlance Air Conditioner  Mega T+ / DC Inverter 0.75 Ton / Split AC / Cool Only / 8000 BTU/h\nCHERRY ECO Series Inverter Energy Saving E",
+      "news_query": "\"Daraz\" (\"daraz.pk\" OR AI)",
+      "news_count": 4,
+      "news_items": [
+        {
+          "title": "Daraz launches AI ChatBot AskDaraz - Retail Asia",
+          "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE54N1laUDJOeGpmbUJaS1RfTGlCTmNOUHlVYWV4RFptS2hQT2VTXzFGS0h4MTItZm5WSVVjSVQ1RXFyYTVVajBHZWN2X2l2cFl0SGZuRkZ4OEVlRFpfWnRCNzQxWFg4R0txbC1xTlpQeEt3bzBmWHBGWFdOc3VzZw?oc=5",
+          "published": "Tue, 15 Aug 2023 07:00:00 GMT",
+          "source": "Retail Asia",
+          "is_relevant": true
+        },
+        {
+          "title": "Daraz.pk - Financial Details - Crunchbase",
+          "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE8wSmNGT0ZDdEVOTWJQVHlwbVNwUnFRSFV5dlhobTl3X2NxMVRPN0RfdXE2U0lXbjdlOWhVZmhiNlEwN0laYnJ1anZORVhSbmduNkQ5X2pwQUJvYW1ic1o4U3J2R1h0TVdQQ3FKQ3ExVmtlV19N?oc=5",
+          "published": "Sat, 12 Jul 2025 22:46:59 GMT",
+          "source": "Crunchbase",
+          "is_relevant": true
+        },
+        {
+          "title": "How to Create Daraz Seller account - Vocal",
+          "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9vejB0WlNfZ1lBcE5tcGc5OEFGcy04OTZSWGVQRHdmOVU3ZGtqaHppeC1HVXpKcTh0SVlHZUxTdG1GajZkUmtrSHFsdS1SQXU2bXlobXVkaFhFdS1SbGJJTzFKN0lQbWcxVkxVRkQ2OA?oc=5",
+          "published": "Fri, 13 Jan 2023 13:53:44 GMT",
+          "source": "Vocal",
+          "is_relevant": true
+        },
+        {
+          "title": "Daraz.pk Parcel Unboxing || Whst is This - YouTube",
+          "link": "https://news.google.com/rss/articles/CBMiQkFVX3lxTE5MMkdtN3JQM0hkZHQ2cmNFbGFJX0g2XzlERHlab0Q5dVVlY29obk80SkgtTW1XOVNoc0JJU2YtV3BLdw?oc=5",
+          "published": "Thu, 31 Dec 2020 08:00:00 GMT",
+          "source": "YouTube",
+          "is_relevant": true
+        }
+      ]
+    },
+    "status": "pending_review",
+    "created_at": "2026-12-01T15:10:22.223799"
+  },
+  {
+    "id": "rev_4_fortnite_1796119765",
+    "company_name": "Fortnite",
+    "website": "https://www.fortnite.com/",
+    "category": "target",
+    "draft": {
+      "company_name": "Fortnite",
+      "website": "https://www.fortnite.com/",
+      "category": "target",
+      "research_brief": {
+        "line_1_overview": "Fortnite (https://www.fortnite.com/) \u2014 website content could not be extracted; manual review recommended.",
+        "line_2_pain_point": "High-volume player support triage and community moderation rather than B2B SaaS RevOps workflows.",
+        "line_3_buying_trigger": "Recent news signal: 'Fortnite Infinite Season 1 Launches December 5, Ending Chapter Era - Daily Voice Of Asia'"
+      },
+      "fit_score": {
+        "score": 42,
+        "one_line_reason": "Low B2B alignment (8/30): primarily a B2C gaming/entertainment brand outside our B2B SaaS ICP."
+      },
+      "linkedin_note": "Hi from RelayOps Studio\u2014been following Fortnite's growth. Noticed your push around recent news signal. We help scaling teams automate customer onboarding and ops triage without engineering drag. Would love to connect and follow your journey!",
+      "email_draft": {
+        "subject": "quick question on Fortnite's ops workflows",
+        "body": "Hi team,\n\nNoticed Fortnite's recent momentum with recent news signal: 'fortnite infinite season 1 launches december 5, e. As your transaction and customer volume scales, manual handoffs between intake, CRM, and support often start eating up high-value ops hours.\n\nAt RelayOps Studio, we build lightweight AI triage copilots and automated routing pipelines for B2B teams so your team stays lean.\n\nOpen to a brief 10-minute chat next Tuesday to compare notes?"
+      },
+      "evidence_cited": [
+        "Google News: Fortnite Infinite Season 1 Launches December 5, Ending Chapter Era - Daily Voice Of Asia"
+      ],
+      "confidence": "low",
+      "warnings": [
+        "Website unreachable (HTTP Error 403: Forbidden); synthesized using domain intelligence."
+      ]
+    },
+    "evidence": {
+      "website_status": "failed",
+      "website_title": null,
+      "website_snippet": null,
+      "news_query": "\"Fortnite\" (\"fortnite.com\" OR software OR technology OR company)",
+      "news_count": 4,
+      "news_items": [
+        {
+          "title": "Fortnite Infinite Season 1 Launches December 5, Ending Chapter Era - Daily Voice Of Asia",
+          "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxPeFN5aGV0WERHWHEzcmlSNXpuQnBqdExjdEdCZ1FXaWFROEltcndSQVgzaW5FNkdyX29aa01hbVR1eVQ5UUdoczNyS3NYZVUyVXdmTkJuRERtTlQxaXdIQ0Q2bmdQMHF0TGZGX2NxMUp4V1RSdFVwRUp1UE5iN1FvbHoxT3Joc0FZMUlNNVFMeDQwVVByd1BEX3dCTG4yZw?oc=5",
+          "published": "Tue, 01 Dec 2026 10:02:39 GMT",
+          "source": "Daily Voice Of Asia",
+          "is_relevant": true
+        },
+        {
+          "title": "Where do you enter Fortnite Infinite codes? The portals site, and the first code is 1NC-0M1-NG! - Nacionale",
+          "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPcktIUmpWdU1pbnhsSktPSm0wRDhtZmVYN1ItbWsyazJ4b3NiaEpEaXBVN2hmTlRWdmg4U3J1ZGFyQk5XY3dLaG5iS3FGdnlOT092VWRHM0RBN1FWVVZWM2ZXaHRXWTJWZV9LMk91TXg0cEpfblNYUnVWMXowc2hvTFNwd0kyRkxJUFptaVE5S3VmN1VhRTVGLTFVOA?oc=5",
+          "published": "Mon, 30 Nov 2026 18:50:50 GMT",
+          "source": "Nacionale",
+          "is_relevant": true
+        },
+        {
+          "title": "Porsche introduces Fortnite theme as Cayenne Electric arrives in the online game - Porsche Newsroom",
+          "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPdHFac0JNVGI0LXJ2c1d5WGZ0cWdqZzBpMDd0SThUZjhiUDh6UWE2dlgtRERuWTZnRkU3UTRKVDhXdnNLTVloR0JMOHUyR0djaTBoQ19wdG1QN1JGc1dQaVlvbFBVMTI3cmZSTmc4Ym4tSmlCZXVqamJjRWozTnJpUVdLVnptY3BkdG1NUUk0SU5haUlrWS1laUV4dw?oc=5",
+          "published": "Wed, 20 May 2026 07:00:00 GMT",
+          "source": "Porsche Newsroom",
+          "is_relevant": true
+        },
+        {
+          "title": "Disney and Epic Games Bring \u2018Star Wars\u2019 Stories to Fortnite Fans - The Walt Disney Company",
+          "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE5VdFFiU3kzZUtJQlYzRHlFekpBc1dUZGtNeC1rWmpyLVQ4d2ZZYnZ3V1ZYMXlKZ1ZnVzVQOHpTZUVQQjRPZ3hpamx5UkZHUDlLV0dVTnJ3dHB3aWcxbUNZRm0tNDlOZTk2Rnprbjk0b0xscHUwaDJB?oc=5",
+          "published": "Tue, 19 May 2026 07:00:00 GMT",
+          "source": "The Walt Disney Company",
+          "is_relevant": true
+        }
+      ]
+    },
+    "status": "pending_review",
+    "created_at": "2026-12-01T15:09:32.986978"
+  },
+  {
     "id": "rev_1_shopify",
     "company_name": "Shopify",
     "website": "https://www.shopify.com",

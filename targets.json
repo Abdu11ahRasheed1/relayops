@@ -1,5 +1,10 @@
 [
   {
+    "company_name": "Daraz",
+    "website": "https://www.daraz.pk/",
+    "category": "target"
+  },
+  {
     "company_name": "Shopify",
     "website": "https://www.shopify.com",
     "category": "large",
