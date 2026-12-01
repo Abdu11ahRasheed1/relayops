@@ -1,6 +1,7 @@
 # Secrets & Environment
 .env
 .env.*
+output/oauth_tokens.json
 
 # Python
 __pycache__/

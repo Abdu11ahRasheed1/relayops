@@ -681,23 +681,60 @@
     </div>
   </div>
 
-  <!-- CONNECT GMAIL & LINKEDIN -->
+  <!-- CONNECT GMAIL & LINKEDIN (OAUTH + SMTP FALLBACK) -->
   <div class="config-strip" style="margin-bottom: 24px;">
     <div class="config-header">
       <div class="section-eyebrow">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
-        Outreach Accounts (Gmail &amp; LinkedIn)
+        Connected Accounts (OAuth 2.0 &amp; SMTP)
       </div>
-      <div style="display: flex; gap: 8px;">
+      <div style="display: flex; gap: 8px; flex-wrap: wrap;">
         <span id="gmail-status-pill" class="pill pill-slate">Gmail: Not Connected</span>
         <span id="linkedin-status-pill" class="pill pill-slate">LinkedIn: Not Connected</span>
       </div>
     </div>
-    <div class="config-row">
-      <input type="text" id="gmail-user-input" placeholder="Gmail address (e.g. you@gmail.com)" style="flex: 1; min-width: 200px;">
-      <input type="password" id="gmail-pass-input" placeholder="Gmail App Password (16 chars)" style="flex: 1; min-width: 200px;" autocomplete="off">
-      <input type="text" id="linkedin-url-input" placeholder="Your LinkedIn Profile URL (e.g. linkedin.com/in/yourname)" style="flex: 1.2; min-width: 220px;">
-      <button class="btn btn-secondary" onclick="saveIntegrations()">Save Accounts</button>
+
+    <div class="config-row" style="justify-content: space-between;">
+      <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center;">
+        <button class="btn btn-primary" id="btn-connect-google" onclick="connectOAuth('google')">
+          Connect Google (Gmail)
+        </button>
+        <button class="btn btn-secondary" id="btn-disconnect-google" style="display:none;" onclick="disconnectOAuth('google')">
+          Disconnect Google
+        </button>
+
+        <button class="btn btn-primary" id="btn-connect-linkedin" onclick="connectOAuth('linkedin')">
+          Connect LinkedIn
+        </button>
+        <button class="btn btn-secondary" id="btn-disconnect-linkedin" style="display:none;" onclick="disconnectOAuth('linkedin')">
+          Disconnect LinkedIn
+        </button>
+      </div>
+
+      <button class="btn btn-secondary" onclick="toggleOAuthDrawer()">
+        OAuth App Keys / SMTP Settings
+      </button>
+    </div>
+
+    <div id="oauth-settings-drawer" style="display: none; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border);">
+      <div style="font-size: 11px; color: var(--text-mid); margin-bottom: 10px;">
+        Redirect URIs for your free Google Cloud &amp; LinkedIn Developer apps:
+        <code style="background: var(--bg-input); padding: 2px 6px; border-radius: 4px;">http://localhost:8000/api/auth/google/callback</code> &bull;
+        <code style="background: var(--bg-input); padding: 2px 6px; border-radius: 4px;">http://localhost:8000/api/auth/linkedin/callback</code>
+      </div>
+      <div class="config-row" style="margin-bottom: 10px;">
+        <input type="text" id="google-client-id" placeholder="Google OAuth Client ID" style="flex:1; min-width:200px;">
+        <input type="password" id="google-client-secret" placeholder="Google OAuth Client Secret" style="flex:1; min-width:200px;" autocomplete="off">
+        <input type="text" id="linkedin-client-id" placeholder="LinkedIn Client ID" style="flex:1; min-width:200px;">
+        <input type="password" id="linkedin-client-secret" placeholder="LinkedIn Client Secret" style="flex:1; min-width:200px;" autocomplete="off">
+        <button class="btn btn-primary" onclick="saveOAuthApps()">Save OAuth Keys</button>
+      </div>
+      <div class="config-row">
+        <input type="text" id="gmail-user-input" placeholder="SMTP Fallback: Gmail address" style="flex: 1; min-width: 200px;">
+        <input type="password" id="gmail-pass-input" placeholder="SMTP Fallback: Gmail App Password (16 chars)" style="flex: 1; min-width: 200px;" autocomplete="off">
+        <input type="text" id="linkedin-url-input" placeholder="LinkedIn Profile URL (optional)" style="flex: 1; min-width: 200px;">
+        <button class="btn btn-secondary" onclick="saveIntegrations()">Save SMTP / Profile</button>
+      </div>
     </div>
   </div>
 
@@ -812,11 +849,15 @@
               </button>
               ${gmailSentBadge}
             </div>
-            <div style="display: flex; align-items: center; gap: 8px;">
-              <button class="btn btn-secondary" onclick="sendViaLinkedIn('${item.id}', '${item.company_name.replace(/'/g, "\\'")}')">
+            <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+              <button class="btn btn-primary" id="btn-post-li-${item.id}" onclick="publishLinkedInPost('${item.id}')">
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
-                Copy &amp; Send on LinkedIn
+                Publish LinkedIn Post
               </button>
+              <button class="btn btn-secondary" onclick="sendViaLinkedIn('${item.id}', '${item.company_name.replace(/'/g, "\\'")}')">
+                Copy &amp; Open LinkedIn
+              </button>
+              ${item.linkedin_post_published_at ? '<span class="pill pill-green">LinkedIn Post Published</span>' : ''}
               ${liSentBadge}
             </div>
           </div>
@@ -1159,31 +1200,127 @@
       }
     }
 
+    let integrationsState = {};
+
+    function toggleOAuthDrawer() {
+      const drawer = document.getElementById('oauth-settings-drawer');
+      drawer.style.display = drawer.style.display === 'none' ? 'block' : 'none';
+    }
+
     async function checkIntegrationsStatus() {
       try {
         const res = await fetch('/api/config/integrations');
         if (!res.ok) return;
         const data = await res.json();
+        integrationsState = data;
+
         const gmailPill = document.getElementById('gmail-status-pill');
         const liPill = document.getElementById('linkedin-status-pill');
+        const btnDisconnectGoogle = document.getElementById('btn-disconnect-google');
+        const btnDisconnectLi = document.getElementById('btn-disconnect-linkedin');
+
         if (data.gmail_connected) {
           gmailPill.className = 'pill pill-green';
-          gmailPill.innerText = `Gmail: ${data.gmail_user}`;
-          document.getElementById('gmail-user-input').value = data.gmail_user;
+          gmailPill.innerText = `Gmail (${data.gmail_mode.toUpperCase()}): ${data.gmail_user}`;
+          if (data.gmail_user) document.getElementById('gmail-user-input').value = data.gmail_user;
+          btnDisconnectGoogle.style.display = data.gmail_mode === 'oauth' ? 'inline-flex' : 'none';
         } else {
           gmailPill.className = 'pill pill-slate';
           gmailPill.innerText = 'Gmail: Not Connected';
+          btnDisconnectGoogle.style.display = 'none';
         }
-        if (data.linkedin_connected) {
+
+        if (data.linkedin_oauth) {
           liPill.className = 'pill pill-blue';
-          liPill.innerText = 'LinkedIn: Connected';
-          document.getElementById('linkedin-url-input').value = data.linkedin_profile_url;
+          liPill.innerText = `LinkedIn (OAuth): ${data.linkedin_name || 'Connected'}`;
+          btnDisconnectLi.style.display = 'inline-flex';
+        } else if (data.linkedin_connected) {
+          liPill.className = 'pill pill-slate';
+          liPill.innerText = 'LinkedIn: Profile Saved';
+          if (data.linkedin_profile_url) document.getElementById('linkedin-url-input').value = data.linkedin_profile_url;
+          btnDisconnectLi.style.display = 'none';
         } else {
           liPill.className = 'pill pill-slate';
           liPill.innerText = 'LinkedIn: Not Connected';
+          btnDisconnectLi.style.display = 'none';
         }
       } catch (err) {
         console.warn('Failed to fetch integrations status:', err);
+      }
+    }
+
+    function connectOAuth(provider) {
+      if (provider === 'google' && !integrationsState.google_oauth_configured) {
+        document.getElementById('oauth-settings-drawer').style.display = 'block';
+        alert('Enter your Google OAuth Client ID & Secret below first, then click Save OAuth Keys.');
+        return;
+      }
+      if (provider === 'linkedin' && !integrationsState.linkedin_oauth_configured) {
+        document.getElementById('oauth-settings-drawer').style.display = 'block';
+        alert('Enter your LinkedIn OAuth Client ID & Secret below first, then click Save OAuth Keys.');
+        return;
+      }
+      window.location.href = `/api/auth/${provider}/login`;
+    }
+
+    async function disconnectOAuth(provider) {
+      await fetch(`/api/auth/${provider}/disconnect`, { method: 'POST' });
+      await checkIntegrationsStatus();
+      showToast(`Disconnected ${provider} account.`);
+    }
+
+    async function saveOAuthApps() {
+      const payload = {
+        google_client_id: document.getElementById('google-client-id').value.trim() || null,
+        google_client_secret: document.getElementById('google-client-secret').value.trim() || null,
+        linkedin_client_id: document.getElementById('linkedin-client-id').value.trim() || null,
+        linkedin_client_secret: document.getElementById('linkedin-client-secret').value.trim() || null,
+      };
+      try {
+        const res = await fetch('/api/config/oauth-apps', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) {
+          const err = await res.json();
+          throw new Error(err.detail || 'Failed to save OAuth keys');
+        }
+        await checkIntegrationsStatus();
+        showToast('OAuth App keys saved! You can now click Connect Google or Connect LinkedIn.');
+      } catch (err) {
+        alert(`Error: ${err.message}`);
+      }
+    }
+
+    async function publishLinkedInPost(itemId) {
+      const text = document.getElementById(`li-input-${itemId}`).value.trim();
+      if (!text) {
+        alert('Post text cannot be empty.');
+        return;
+      }
+      const btn = document.getElementById(`btn-post-li-${itemId}`);
+      const originalHtml = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerText = 'Publishing...';
+
+      try {
+        const res = await fetch('/api/linkedin/post', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ text, item_id: itemId })
+        });
+        if (!res.ok) {
+          const err = await res.json();
+          throw new Error(err.detail || 'Failed to publish LinkedIn post');
+        }
+        showToast('Post published directly to your LinkedIn!');
+        await loadDrafts();
+      } catch (err) {
+        alert(`LinkedIn Error: ${err.message}`);
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = originalHtml;
       }
     }
 
